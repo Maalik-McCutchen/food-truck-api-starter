@@ -26,6 +26,21 @@ public class TruckService {
         return truckRepository.findAll();
     }
 
+    public List<Truck> search(String city, String foodType) {
+        if (city != null && foodType != null) {
+            return truckRepository.findByCityIgnoreCaseAndFoodTypeIgnoreCase(city, foodType);
+
+        } else if (city != null) {
+            return truckRepository.findByCityIgnoreCase(city);
+
+        } else if (foodType != null) {
+            return truckRepository.findByFoodTypeIgnoreCase(foodType);
+
+        } else {
+            return getAll();
+        }
+    }
+
     public Truck getById(int id) {
         return truckRepository.findById(id).orElse(null);
     }
